@@ -1,0 +1,69 @@
+NOTICE
+======
+
+This repository ("minimax-music-video-skill") bundles material from the
+HyperFrames project by HeyGen, Inc., plus original work by this repository's
+author.
+
+----------------------------------------------------------------------
+A. Third-party material — Apache License 2.0
+----------------------------------------------------------------------
+
+The following directories are derived from the HyperFrames project and are
+distributed under the Apache License, Version 2.0 (see ./LICENSE):
+
+  - hyperframes/            HyperFrames entry-point / capability-routing skill
+  - hyperframes-cli/        HyperFrames CLI reference
+  - hyperframes-core/       HyperFrames composition contract
+  - hyperframes-creative/   Creative direction (palette, typography, narration)
+  - music-to-video/         Beat-synced music video workflow
+
+    Upstream source : https://github.com/heygen-com/hyperframes
+    Upstream path   : skills/<name>/
+    Copyright       : 2026 HeyGen, Inc.
+    License         : Apache License 2.0
+
+These files are used and redistributed in compliance with the Apache 2.0
+terms. Per Section 4 of that license, modified versions of these files
+carry prominent notices stating that they were changed (see Section B).
+
+----------------------------------------------------------------------
+B. Local modifications to the Apache-2.0 material
+----------------------------------------------------------------------
+
+Files modified from upstream (each carries an in-file §4(b) notice + changelog):
+
+  - music-to-video/SKILL.md
+      Upstream : skills/music-to-video/SKILL.md @ heygen-com/hyperframes
+      Changes  : (1) top guard block changed from "run skills update" to
+                 "do NOT auto-install/update any skill";
+                 (2) Step 0 prose documents `--skip-skills` as the default;
+                 (3) Step 0 init command appends `--skip-skills`.
+      Reason   : ship a frozen, reproducible skill set; disable silent updates.
+      Detail   : see "Modifications to upstream material" in ./README.md.
+
+The remaining Apache-2.0 directories (hyperframes/, hyperframes-cli/,
+hyperframes-core/, hyperframes-creative/, and the rest of music-to-video/)
+are kept closely in sync with upstream. Any file-level modifications made
+in this repository are tracked in git history. If you fork or redistribute
+this repository, please:
+
+  1. Keep the ./LICENSE file (Apache 2.0 full text).
+  2. Keep this ./NOTICE file.
+  3. For any file you further modify under the hyperframes* / music-to-video
+     directories, retain a clear record of the change (commit message, changelog
+     entry, or an in-file comment such as:
+         // Modified from HyperFrames (Apache-2.0). See NOTICE.
+     ).
+
+----------------------------------------------------------------------
+C. Original work — separate license
+----------------------------------------------------------------------
+
+The following directory is original work by this repository's author and is
+NOT covered by the Apache-2.0 license above. Its license is stated in the
+file itself / in the repository README:
+
+  - music-prompt/           Chinese music-generation prompt skill (original)
+
+See ./README.md for the license that applies to original work.
