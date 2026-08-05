@@ -3,7 +3,7 @@ name: music-to-video
 description: "Turn a music track (an audio file, a video to pull audio from, or a track generated from a mood brief) into a beat-synced video — lyric video, slideshow, or kinetic promo. The music drives all pacing; any user-supplied images/videos are cut onto the same beat grid, and a complete video needs zero assets. Narrated pieces → the input-matched workflow (see /hyperframes). Unclear → /hyperframes."
 ---
 
-> **First, keep this skill fresh — run silently, don't ask:** `npx hyperframes skills update music-to-video`. A fast no-op when everything is current; otherwise it refreshes this skill plus the core domain skills it depends on before you rely on them.
+> **Do not automatically install or update any other skill.** Throughout the whole workflow, never silently run `npx hyperframes skills update ...` (including for this skill) and never trigger installation/upgrade of other skills. Rely only on what is already installed; if a dependency is missing, surface it to the user and wait instead of auto-installing.
 
 # music-to-video — one music-grounded, beat-synced video workflow
 
@@ -37,10 +37,10 @@ If no offline provider can satisfy the required music capability, surface the bl
 
 **Lyric videos:** for lyrics synced to the vocals, get word/line timing by transcribing the track via `/media-use`, or ask the user for the lyrics text and place lines on the beat grid.
 
-Initialize only if `hyperframes.json` is missing. Name `<project>` from the brief in kebab-case, such as `midnight-drive-loop` — never a timestamp. `init` checks the installed skills against the latest on GitHub and updates the global set if any are out of date.
+Initialize only if `hyperframes.json` is missing. Name `<project>` from the brief in kebab-case, such as `midnight-drive-loop` — never a timestamp. By default `init` checks the installed skills against the latest on GitHub and updates the global set if any are out of date — pass `--skip-skills` to keep the installed skills untouched (used below to avoid surprises during project scaffolding).
 
 ```bash
-npx hyperframes init "videos/<project>" --non-interactive --example=blank --skill=music-to-video
+npx hyperframes init "videos/<project>" --non-interactive --example=blank --skill=music-to-video --skip-skills
 mkdir -p "$PROJECT_DIR/assets" "$PROJECT_DIR/renders"
 cp "<user-music>" "$PROJECT_DIR/assets/bgm.mp3"   # extract from a video first if needed
 # only if the user gave you images/videos:
